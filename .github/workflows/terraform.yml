@@ -32,10 +32,18 @@ jobs:
 
     # 5️⃣ Terraform Plan
     - name: Terraform Plan
-      run: terraform plan
+      run: |
+        terraform plan \
+          -var="instance_type=t2.micro" \
+          -var="key_name=your-key-name" \
+          -var="ecr_image_url=775112909184.dkr.ecr.us-east-1.amazonaws.com/strapi-prod:latest"
       working-directory: terraform
 
     # 6️⃣ Terraform Apply
     - name: Terraform Apply
-      run: terraform apply -auto-approve
+      run: |
+        terraform apply -auto-approve \
+          -var="instance_type=t2.micro" \
+          -var="key_name=your-key-name" \
+          -var="ecr_image_url=775112909184.dkr.ecr.us-east-1.amazonaws.com/strapi-prod:latest"
       working-directory: terraform
